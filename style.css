@@ -1,0 +1,30 @@
+*{box-sizing:border-box}
+body{margin:0;background:#202a26;color:#faf3dc;font:14px Arial,sans-serif}
+main,canvas,#overlay{position:fixed;inset:0;width:100%;height:100%;overflow:hidden}
+canvas{touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+#overlay{pointer-events:none;background:radial-gradient(ellipse at center,transparent 51%,#10181155),linear-gradient(#12171360,transparent 22%,transparent 77%,#1017138c)}
+button,article,aside{pointer-events:auto;background:#18201dea;color:inherit;border:1px solid #fff3;border-radius:5px;box-shadow:0 3px 14px #0002}
+button{cursor:pointer;font:600 13px Arial;padding:12px 16px}
+button:hover,.on{background:#eee9d9;color:#25251e}
+.off{opacity:.6}
+header,nav,footer,aside,article,#tools,#hint,#back{position:absolute}
+header{left:28px;top:21px;text-shadow:0 2px 9px #0007}
+strong{font:46px Georgia;letter-spacing:7px}
+small{display:block;font:bold 10px Arial;text-transform:uppercase;letter-spacing:3px}
+header small{border-top:2px solid #bf503c;padding-top:7px}
+nav{top:26px;right:26px;display:flex}
+nav button{border-radius:0}nav button:first-child{border-radius:6px 0 0 6px}nav button:last-child{border-radius:0 6px 6px 0}
+#pins button{position:absolute;top:0;left:0;padding:7px 11px;font-size:12px;white-space:nowrap;letter-spacing:.25px}
+#pins button:before,#pins button:after{content:'';position:absolute;left:50%;background:#ffeacb;top:100%;width:1px;height:20px}
+#pins button:after{width:7px;height:7px;margin-left:-5px;margin-top:17px;border-radius:100%;background:#b94a36;border:2px solid #f6e5c7}
+footer,article,aside{left:26px}
+footer,#tools{bottom:25px}footer{display:flex;gap:7px}
+aside,article{bottom:78px;padding:15px;max-height:65vh;overflow:auto}
+aside button{display:block;border:0;text-align:left;width:190px;background:transparent;box-shadow:none;padding:10px}
+article{width:min(310px,75vw);padding:21px}
+#back{right:5px;top:4px;background:none;border:0;box-shadow:none;font-size:20px;color:white}
+h2{font:27px Georgia;margin:13px 0 8px}p{margin:0;line-height:1.55;color:#dbddcf}
+#tools{right:26px;display:grid;gap:4px}
+#tools button{font:22px Arial;width:42px;padding:8px}
+#hint{bottom:38px;left:50%;transform:translateX(-50%);text-shadow:0 1px 5px #000;font-size:12px;white-space:nowrap}
+@media(max-width:850px){#hint{display:none}header{left:14px;top:16px}strong{font-size:27px}nav{top:15px;right:12px}nav button{padding:9px}footer,article,aside{left:12px}#tools{right:12px}}
