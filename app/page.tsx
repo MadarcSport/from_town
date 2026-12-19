@@ -2,17 +2,24 @@
 
 import { Canvas, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, type RefObject } from 'react'
-import { DoubleSide, Vector3 } from 'three'
+import { DoubleSide, Vector3, DataTexture, RepeatWrapping } from 'three'
 import { buildTown } from '../town'
 import { fragmentShader, vertexShader, mountMap } from '../map'
 
 function Town({ overlay }: { overlay: RefObject<HTMLDivElement | null> }) {
   const town = useMemo(() => buildTown(), [])
   const { gl, invalidate } = useThree()
+  const atlas = useMemo(() => {
+    const texture = new DataTexture(town.shadows, 2048, 2048)
+    texture.wrapS = texture.wrapT = RepeatWrapping
+    texture.needsUpdate = true
+    return texture
+  }, [town])
+  useEffect(() => () => atlas.dispose(), [atlas])
   const uniforms = useMemo(() => ({
-    center: { value: new Vector3() }, view: { value: new Vector3() },
+    atlas: { value: atlas }, center: { value: new Vector3() }, view: { value: new Vector3() },
     aspect: { value: 1 }, night: { value: 0 }
-  }), [])
+  }), [atlas])
 
   useEffect(() => {
     if (!overlay.current) return

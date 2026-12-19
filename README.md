@@ -1,6 +1,12 @@
-# FROM · Town Atlas
+# FROM · Town Atlas V2
 
 An unofficial, stylized 3D reconstruction of the town in FROM. The main street follows [this fan account of the order of buildings](https://www.reddit.com/r/FromTVShow/comments/1gczmsk/). The hill, clinic, spacing, dimensions and architecture are interpretive. The scene mixes the intact Matthews house with the later bus. It covers the town and its immediate surroundings.
+
+## V2
+
+Choose a landmark, then select **Street view** for a low camera angle. **Next** cycles through the nine stops in the current mode. Try Colony House at night or the diner by day. These are orbitable presets, with no collision detection.
+
+V2 rebuilds Colony House and refines the diner, post office, houses, vehicles and forest. A 2048 × 2048 light map is generated once from the mesh. The viewer adds procedural surfaces, ground haze, warm windows and pools of light. Exported GLB files include geometry and vertex colors only.
 
 ## Open immediately
 
